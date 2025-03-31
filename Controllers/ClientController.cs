@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http.HttpResults;
 using System.Net;
 using CabloBackEnd.DTO;
+using System.Net.Http;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -14,6 +15,12 @@ namespace CabloBackEnd.Controllers
     public class ClientController : ControllerBase
     {
         private IClientService clientService = new ClientService();
+        private readonly HttpClient _httpClient;
+
+        public ClientController(HttpClient httpClient)
+        {
+            _httpClient = httpClient;
+        }
 
         // GET: api/<ClientController>
         [HttpGet]
@@ -69,21 +76,29 @@ namespace CabloBackEnd.Controllers
         }
 
         [HttpPut("addDecoder/{id}")]
-        public IActionResult AddDecoder(string id, [FromBody] ClientDecodeurDTO clientDecodeurDTO)
+        public async Task<IActionResult> AddDecoder(string id, [FromBody] ClientDecodeurDTO clientDecodeurDTO)
         {
             if (id != clientDecodeurDTO.Id)
             {
                 return BadRequest("incorrect client Id");
             }
 
+            //envoie de la requete post au controleur de decodeur pour ajout du decodeur
+            var response = await _httpClient.PostAsJsonAsync(
+                "http://localhost:5173/api/decoder", 
+                clientDecodeurDTO
+             );
+            //Console.WriteLine(response.ToString());
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return BadRequest();
+            }
+
             int result = clientService.AddDecoderClient(clientDecodeurDTO);
             if (result == 0)
             {
                 return NotFound();
-            }
-            else if (result == 1)
-            {
-                return BadRequest("Decoder is not availlable "+clientDecodeurDTO.SerialNumber);
             }
             else
             {
@@ -93,7 +108,7 @@ namespace CabloBackEnd.Controllers
         }
 
         [HttpPut("DeleteDecoder/{id}")]
-        public IActionResult DeleteDecoder(string id, [FromBody] ClientDecodeurDTO clientDecodeurDTO)
+        public async Task<IActionResult> DeleteDecoder(string id, [FromBody] ClientDecodeurDTO clientDecodeurDTO)
         {
             if (id != clientDecodeurDTO.Id)
             {
@@ -111,6 +126,11 @@ namespace CabloBackEnd.Controllers
             }
             else
             {
+                //requete de suppression du decodeur de la liste des decodeurs attribués
+                var response = await _httpClient.DeleteAsync(
+                    $"http://localhost:5173/api/decoder/{clientDecodeurDTO.SerialNumber}"
+                );
+
                 return Ok();
             }
 

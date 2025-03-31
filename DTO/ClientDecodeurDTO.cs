@@ -5,6 +5,5 @@
         public string Id { get; set; }
         public string SerialNumber { get; set; }
         public string Password { get; set; }
-        public int State { get; set; }
     }
 }

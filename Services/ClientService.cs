@@ -28,14 +28,9 @@ namespace CabloBackEnd.Services
         {
             int oldTaille = clients.Count;
             clients.Add(client);
-            if (clients.Count == oldTaille + 1)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+
+            return (clients.Count == oldTaille + 1);
+
         }
 
         public bool RemoveClient(string id) 
@@ -77,15 +72,8 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                if (!IsAvailable(clientDecodeurDTO.SerialNumber))
-                {
-                    return 1;             
-                }
-                else
-                {
-                    clients[i].AddDecoder(new Decoder(clientDecodeurDTO.SerialNumber, clientDecodeurDTO.Password, clientDecodeurDTO.State));
-                    return 2;
-                }
+                clients[i].AddDecoder(new Decoder(clientDecodeurDTO.SerialNumber, clientDecodeurDTO.Password));
+                return 1;  
             }
         }
 
@@ -124,20 +112,5 @@ namespace CabloBackEnd.Services
             return i;
         }
 
-        private bool IsAvailable(string number)
-        {
-            bool result = true;
-            foreach(var c in clients) {
-                foreach (var item in c.Decoders)
-                {
-                    if (item.SerialNumber == number)
-                    {
-                        result = false;
-                        break;
-                    }
-                }
-            }
-            return result;
-        }
     }
 }
