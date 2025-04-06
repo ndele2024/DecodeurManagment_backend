@@ -24,12 +24,13 @@ namespace CabloBackEnd.Services
         }
 
         //ajoute un client
-        public bool AddClient(Client client) 
+        public Client AddClient(Client client) 
         {
-            int oldTaille = clients.Count;
-            clients.Add(client);
-
-            return (clients.Count == oldTaille + 1);
+            Client clientToAdd = client;
+            clientToAdd.Id = GenerateUserId();
+            clients.Add(clientToAdd);
+            DataSource.Users.Add(clientToAdd);
+            return clientToAdd;
 
         }
 
@@ -72,7 +73,7 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                clients[i].AddDecoder(new Decoder(clientDecodeurDTO.SerialNumber, clientDecodeurDTO.Password));
+                clients[i].AddDecoder(clientDecodeurDTO.ToDecoder());
                 return 1;  
             }
         }
@@ -110,6 +111,31 @@ namespace CabloBackEnd.Services
                 }
             }
             return i;
+        }
+
+        private string GenerateUserId()
+        {
+            int indiceUser = DataSource.Users.Count + 1;
+            string userId=$"user{indiceUser}";
+            while (isUserIdExist(userId))
+            {
+                userId = $"user{indiceUser++}";
+            }
+
+            return userId;
+        }
+
+        private bool isUserIdExist(string id)
+        {
+            bool isExist = false;
+            DataSource.Users.ForEach(u =>
+            {
+                if (u.Id == id)
+                {
+                    isExist = true;
+                }
+            });
+            return isExist;
         }
 
     }

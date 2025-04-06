@@ -7,7 +7,7 @@ namespace CabloBackEnd.Services
     {
         public IEnumerable<Client> GetClients();
         public bool UpdateClient(Client client);
-        public bool AddClient(Client client);
+        public Client AddClient(Client client);
         public Client? GetClient(string id);
         public bool RemoveClient(string id);
         public int AddDecoderClient(ClientDecodeurDTO clientDecodeurDTO);

@@ -5,6 +5,7 @@ namespace CabloBackEnd.Services
     public class DecoderService : IDecoderService
     {
         private static List<Decoder> _decoders = DataSource.GetDecodeurs();
+        private readonly int maxDecoderLength = 12;
 
         public IEnumerable<Decoder> Decoders { get { return _decoders; } }
         public bool AddDecoder(Decoder decoder)
@@ -30,6 +31,22 @@ namespace CabloBackEnd.Services
             return true;
         }
 
+        public Decoder? FindFreeDeoder()
+        {
+            if (_decoders.Count >= maxDecoderLength) {
+                return null;
+            }
+            int index = 1;
+            string number = $"127.0.10.{index}";
+            while (!IsAvailable(number))
+            {
+                number = $"127.0.10.{++index}";
+            }
+
+            return new Decoder(number, "1234");
+
+        }
+
         private int FindDecoder(string number)
         {
             int i = -1;
@@ -42,6 +59,7 @@ namespace CabloBackEnd.Services
             }
             return i;
         }
+
 
         private bool IsAvailable(string number)
         {

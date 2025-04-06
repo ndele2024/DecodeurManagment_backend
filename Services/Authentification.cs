@@ -5,7 +5,7 @@ namespace CabloBackEnd.Services
 {
     public class Authentification : IAuthentification
     {
-        private IEnumerable<User> users = DataSource.GetUsers();
+        private IEnumerable<User> users = DataSource.Users;
         
         public User? findUser(string username, string password)
         {

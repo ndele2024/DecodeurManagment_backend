@@ -48,11 +48,11 @@ namespace CabloBackEnd.Controllers
         [HttpPost]
         public IActionResult Post([FromBody] Client client)
         {
-            if (clientService.AddClient(client))
-            {
-                return Ok();
-            }
-            return BadRequest();
+            Client c = clientService.AddClient(client);
+         
+            return Ok(c);
+       
+            
         }
 
         // PUT api/<ClientController>/5

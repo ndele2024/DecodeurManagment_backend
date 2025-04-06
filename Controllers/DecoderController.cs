@@ -20,18 +20,24 @@ namespace CabloBackEnd.Controllers
         }
 
         // GET api/<DecoderController>/5
-        /*[HttpGet("{id}")]
-        public ActionResult<Decoder> Get(string id)
+        [HttpGet("free")]
+        public IActionResult GetFreeDecocer()
         {
-            return Ok();
+            //trouver un decodeur pas encore attribuer
+            Decoder decoder = decoderService.FindFreeDeoder();
+            if (decoder == null) {
+                return NotFound("aucun decodeur disponible");
+            }
+
+            return Ok(decoder);
         }
-        */
+        
 
         // POST api/<DecoderController>
         [HttpPost]
         public IActionResult Post([FromBody] ClientDecodeurDTO clientDecodeurDTO)
         {
-            if (decoderService.AddDecoder(new Decoder(clientDecodeurDTO.SerialNumber, clientDecodeurDTO.Password)))
+            if (decoderService.AddDecoder(clientDecodeurDTO.ToDecoder()))
             {
                 return Ok();
             }

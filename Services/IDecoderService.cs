@@ -7,6 +7,6 @@ namespace CabloBackEnd.Services
         public IEnumerable<Decoder> Decoders { get; }
         public bool AddDecoder(Decoder decoder);
         public bool DeleteDecoder(string number);
-
+        Decoder FindFreeDeoder();
     }
 }
