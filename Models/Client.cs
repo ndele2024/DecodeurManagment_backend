@@ -9,6 +9,7 @@
         public string Phone { get; set; }
         public Adress Adress { get; set; }
         public TypeClient Type { get; set; }
+        public Abonnement? abonnement { get; set; }
         private List<Decoder> _decoders;
 
 
@@ -24,7 +25,12 @@
             Adress = adress;
             Type = type;
             _decoders = new List<Decoder>();
+            abonnement = null;
+        }
 
+        public void AddAbonnement(Abonnement abo)
+        {
+            abonnement = abo;
         }
 
         public IEnumerable<Decoder> Decoders

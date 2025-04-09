@@ -72,8 +72,30 @@ namespace CabloBackEnd.Controllers
             {
                 return NotFound();
             }
-            
+
         }
+
+        // PUT api/<ClientController>/5
+        [HttpPut("updateAbonnement/{id}")]
+        public IActionResult UpdateAbonnement(string id, [FromBody] ClientAbonnementDTO clientAbonnementDTO)
+        {
+            if (id != clientAbonnementDTO.Id)
+            {
+                return BadRequest();
+            }
+
+            int result = clientService.UpdateClientAbonnement(id, clientAbonnementDTO);
+            if (result == 0)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok();
+            }
+
+        }
+
 
         [HttpPut("addDecoder/{id}")]
         public async Task<IActionResult> AddDecoder(string id, [FromBody] ClientDecodeurDTO clientDecodeurDTO)

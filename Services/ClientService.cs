@@ -1,5 +1,6 @@
 ﻿using CabloBackEnd.DTO;
 using CabloBackEnd.Models;
+using Microsoft.AspNetCore.Http;
 
 namespace CabloBackEnd.Services
 {
@@ -61,6 +62,19 @@ namespace CabloBackEnd.Services
                //update client
                clients[i] = newClient;
                 return true;
+            }
+        }
+        public int UpdateClientAbonnement(string id, ClientAbonnementDTO clientAbonnementDTO)
+        {
+            int i = FindClient(clientAbonnementDTO.Id);
+            if (i == -1)
+            {
+                return 0;
+            }
+            else
+            {
+                clients[i].abonnement = new Abonnement(clientAbonnementDTO.Type);
+                return 1;
             }
         }
 
