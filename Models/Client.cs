@@ -9,6 +9,7 @@
         public string Phone { get; set; }
         public Adress Adress { get; set; }
         public TypeClient Type { get; set; }
+
         private List<Decoder> _decoders;
 
 
