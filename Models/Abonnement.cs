@@ -4,13 +4,15 @@
     {
         public string Type { get; set; }
 
-        public List<Chaine> _chaines;
+        private List<Chaine> _chaines;
 
         public Abonnement(string type)
         {
             Type = type;
             _chaines = new List<Chaine>();
         }
+
+        public IEnumerable<Chaine> Chaines { get { return _chaines; } }
 
         public void AddChaine(Chaine chaine)
         {
