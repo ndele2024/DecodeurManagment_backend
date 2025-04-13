@@ -28,6 +28,10 @@
             Abonnement = abonnement;
         }
 
+        public void AddAbonnement(Abonnement abo)
+        {
+            Abonnement = abo;
+        }
 
         public IEnumerable<Decoder> Decoders
         {
