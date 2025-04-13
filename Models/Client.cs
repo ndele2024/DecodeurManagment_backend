@@ -9,12 +9,12 @@
         public string Phone { get; set; }
         public Adress Adress { get; set; }
         public TypeClient Type { get; set; }
-        public Abonnement? abonnement { get; set; }
+        public Abonnement Abonnement { get; set; }
         private List<Decoder> _decoders;
 
 
         public Client(string id, string username, string password, Role role, string lastName, string? firstName,
-                      string? dateOfBirth, string email, string phone, Adress adress, TypeClient type) : base(id, username, password, role)
+                      string? dateOfBirth, string email, string phone, Adress adress, TypeClient type, Abonnement abonnement) : base(id, username, password, role)
         {
             
             LastName = lastName;
@@ -25,13 +25,9 @@
             Adress = adress;
             Type = type;
             _decoders = new List<Decoder>();
-            abonnement = null;
+            Abonnement = abonnement;
         }
 
-        public void AddAbonnement(Abonnement abo)
-        {
-            abonnement = abo;
-        }
 
         public IEnumerable<Decoder> Decoders
         {

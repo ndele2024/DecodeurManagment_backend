@@ -44,6 +44,50 @@ namespace CabloBackEnd.Controllers
             }
         }
 
+        // GET api/Client/abonnements
+        [HttpGet("abonnements")]
+        public ActionResult<IEnumerable<Abonnement>> GetAbonnements()
+        {
+            var abonnements = clientService.GetAbonnements();
+            return Ok(abonnements.Select(a => new
+            {
+                Type = a.Type,
+                Chaines = a.Chaines.Select(c => new { c.Numero, c.Nom, c.Categorie })
+            }));
+        }
+
+        // GET api/Client/chaines
+        [HttpGet("chaines")]
+        public ActionResult<IEnumerable<Chaine>> GetChaines()
+        {
+            var chaines = clientService.GetChaines();
+            return Ok(chaines);
+        }
+
+        // PUT api/Client/abonnements/{type}/addChaine
+        [HttpPut("abonnements/{type}/addChaine")]
+        public IActionResult AddChaineToAbonnement(string type, [FromBody] ChaineDTO chaineDTO)
+        {
+            var result = clientService.AddChaineToAbonnement(type, chaineDTO.Numero);
+            if (result == null)
+            {
+                return NotFound(new { message = "Abonnement ou chaîne non trouvé" });
+            }
+            return Ok(result);
+        }
+
+        // PUT api/Client/abonnements/{type}/removeChaine
+        [HttpPut("abonnements/{type}/removeChaine")]
+        public IActionResult RemoveChaineFromAbonnement(string type, [FromBody] ChaineDTO chaineDTO)
+        {
+            var result = clientService.RemoveChaineFromAbonnement(type, chaineDTO.Numero);
+            if (result == null)
+            {
+                return NotFound(new { message = "Abonnement ou chaîne non trouvé" });
+            }
+            return Ok(result);
+        }
+
         // POST api/<ClientController>
         [HttpPost]
         public IActionResult Post([FromBody] Client client)
@@ -54,6 +98,7 @@ namespace CabloBackEnd.Controllers
        
             
         }
+
 
         // PUT api/<ClientController>/5
         [HttpPut("updateAll/{id}")]
@@ -95,6 +140,63 @@ namespace CabloBackEnd.Controllers
             }
 
         }
+
+        [HttpPut("updatePassword/{id}")]
+        public IActionResult UpdatePassword(string id, [FromBody] UserDTO userDTO)
+        {
+            if (id != userDTO.Id)
+            {
+                return BadRequest("Incorrect client Id");
+            }
+            int result = clientService.UpdateClientPassword(id, userDTO);
+            if (result == 0)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok();
+            }
+        }
+
+
+        [HttpPut("updateInfoPerso/{id}")]
+        public IActionResult UpdateInfoPerso(string id, [FromBody] ClientInfoDTO clientInfoDTO)
+        {
+            if (id != clientInfoDTO.Id)
+            {
+                return BadRequest("incorrect client Id");
+            }
+            int result = clientService.UpdateClientInfo(id, clientInfoDTO);
+            if (result == 0)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok();
+            }
+        }
+
+        [HttpPut("updateAdress/{id}")]
+        public IActionResult UpdateAdress(string id, [FromBody] ClientAdressDTO clientAdressDTO)
+        {
+            if (id != clientAdressDTO.Id)
+            {
+                return BadRequest("incorrect client Id");
+            }
+            int result = clientService.UpdateClientAdress(id, clientAdressDTO);
+            if (result == 0)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok();
+            }
+        }
+
+
 
 
         [HttpPut("addDecoder/{id}")]
