@@ -120,7 +120,7 @@ namespace CabloBackEnd.Services
                 DataSource.Clients[i].LastName = clientInfoDTO.LastName;
                 DataSource.Clients[i].FirstName = clientInfoDTO.FirstName;
                 DataSource.Clients[i].DateOfBirth = clientInfoDTO.DateOfBirth;
-                DataSource.Clients[i].Phone = clientInfoDTO.PhoneNumber;
+                DataSource.Clients[i].Phone = clientInfoDTO.Phone;
                 DataSource.Clients[i].Email = clientInfoDTO.Email;
                 return 1;
             }

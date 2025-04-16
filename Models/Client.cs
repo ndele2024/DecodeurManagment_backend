@@ -10,6 +10,7 @@
         public Adress Adress { get; set; }
         public TypeClient Type { get; set; }
         public Abonnement Abonnement { get; set; }
+
         private List<Decoder> _decoders;
 
 
