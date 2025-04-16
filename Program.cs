@@ -1,4 +1,5 @@
 using CabloBackEnd.Controllers;
+using CabloBackEnd.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,8 @@ builder.Services.AddCors(opt => {
 builder.Services.AddControllers();
 builder.Services.AddHttpClient<ClientController>();
 builder.Services.AddHttpClient<OperationController>();
+builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IAuthentification, Authentification>();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

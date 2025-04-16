@@ -1,9 +1,8 @@
-﻿using CabloBackEnd.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿using CabloBackEnd.DTO;
 using CabloBackEnd.Models;
-using CabloBackEnd.DTO;
+using CabloBackEnd.Services;
+using Microsoft.AspNetCore.Mvc;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace CabloBackEnd.Controllers
 {
@@ -11,34 +10,53 @@ namespace CabloBackEnd.Controllers
     [ApiController]
     public class AbonnementController : ControllerBase
     {
-        private IAbonnementService decoderService = new AbonnementService();
-        // GET: api/<DecoderController>
-        [HttpGet]
-        public IEnumerable<Abonnement> Get()
+        private AbonnementService abonnementService = new AbonnementService();
+
+        // GET api/abonnements
+        [HttpGet("abonnements")]
+        public ActionResult<IEnumerable<Abonnement>> GetAbonnements()
         {
-            return AbonnementService.Abonnements;
+            var abonnements = abonnementService.GetAbonnements();
+            return Ok(abonnements);
         }
 
-        
-        [HttpPost]
-        public IActionResult Post([FromBody] ClientDecodeurDTO clientDecodeurDTO)
+
+        // GET api/<AbonnementController>/5
+        [HttpGet("{type}")]
+        public ActionResult<Abonnement> Get(String type)
         {
-            if (decoderService.AddDecoder(clientDecodeurDTO.ToDecoder()))
+            Abonnement? a = abonnementService.GetAbonnement(type);
+            if (a == null)
             {
-                return Ok();
+                return NotFound();
             }
-            return BadRequest();
+            return Ok(a);
+
         }
 
-        // DELETE api/<DecoderController>/5
-        [HttpDelete("{id}")]
-        public IActionResult Delete(string id)
+        // PUT api/abonnements/{type}/addChaine
+        [HttpPut("abonnements/{type}/addChaine")]
+        public IActionResult AddChaineToAbonnement(string type, [FromBody] ChaineDto chaineDTO)
         {
-            if (decoderService.DeleteDecoder(id))
+            var result = abonnementService.AddChaineToAbonnement(type, chaineDTO.Numero);
+            if (result == null)
             {
-                return Ok();
+                return NotFound(new { message = "Abonnement ou chaîne non trouvé" });
             }
-            return NotFound();
+            return Ok(result);
         }
+
+        // PUT api/abonnements/{type}/removeChaine
+        [HttpPut("abonnements/{type}/removeChaine")]
+        public IActionResult RemoveChaineFromAbonnement(string type, [FromBody] ChaineDto chaineDTO)
+        {
+            var result = abonnementService.RemoveChaineFromAbonnement(type, chaineDTO.Numero);
+            if (result == null)
+            {
+                return NotFound(new { message = "Abonnement ou chaîne non trouvé" });
+            }
+            return Ok(result);
+        }
+
     }
 }

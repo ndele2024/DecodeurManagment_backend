@@ -1,39 +1,61 @@
-﻿using CabloBackEnd.DTO;
+﻿using CabloBackEnd.data;
 using CabloBackEnd.Models;
-using System.Text;
 
 namespace CabloBackEnd.Services
 {
-    public class AbonnementService : IAbonnementService
+    public class AbonnementService
     {
-        private static List<Abonnement> _abonnements = DataSource.GetAbonnements();
-        private static List<Client> clients = DataSource.GetClients();
-        public IEnumerable<Abonnement> Abonnements { get { return _abonnements; } }
 
-        public bool AddAbonnement(Abonnement abonnement)
-        {
-            throw new NotImplementedException();
+        public IEnumerable<Abonnement> GetAbonnements() { 
+            return DataSource.Abonnements;
         }
 
-        
+        public Abonnement? GetAbonnement(String type) {
+            return DataSource.Abonnements.Find(a => a.Type == type);
+        }
 
-        private int FindClient(string id)
+        public Abonnement? AddChaineToAbonnement(string type, int chaineNumero)
         {
-            int i = -1;
-            for (int j = 0; j < clients.Count; j++)
+            var abonnement = DataSource.Abonnements.FirstOrDefault(a => a.Type == type);
+            if (abonnement == null)
             {
-                if (clients[j].Id == id)
-                {
-                    i = j;
-                }
+                return null;
             }
-            return i;
+
+            var chaine = DataSource.Chaines.FirstOrDefault(c => c.Numero == chaineNumero);
+            if (chaine == null)
+            {
+                return null;
+            }
+
+            // Vérifier si la chaîne est déjà dans l'abonnement
+            if (!abonnement.Chaines.Any(c => c.Numero == chaineNumero))
+            {
+                abonnement.AddChaine(chaine);
+            }
+
+            return abonnement;
         }
 
 
-        public bool DeleteAbonnement(string number)
+
+        public Abonnement? RemoveChaineFromAbonnement(string type, int chaineNumero)
         {
-            throw new NotImplementedException();
+            var abonnement = DataSource.Abonnements.FirstOrDefault(a => a.Type == type);
+            if (abonnement == null)
+            {
+                return null;
+            }
+
+            var chaine = abonnement.Chaines.FirstOrDefault(c => c.Numero == chaineNumero);
+            if (chaine == null)
+            {
+                return null;
+            }
+
+            abonnement.DeleteChaine(chaine);
+            return abonnement;
         }
+
     }
 }

@@ -12,16 +12,17 @@ namespace CabloBackEnd.Controllers
 
     public class UserController : ControllerBase
     {
-        private IAuthentification authentification = new Authentification();
+        private IAuthentification authentification;
 
-        // GET: api/<UserController>
-        [HttpGet]
-        public IEnumerable<User> Get()
-        {
-            return authentification.getUsers();
+        //constructeur userController
+        //injection de la dependancd IAuthentification
+        public UserController(IAuthentification _authentification) 
+        { 
+            authentification = _authentification;
         }
 
-        // GET api/<UserController>/5
+
+        // GET api/<Users>/5
         [HttpGet("{id}")]
         public IActionResult Get(string id)
         {
@@ -36,7 +37,7 @@ namespace CabloBackEnd.Controllers
             }
         }
 
-        // POST api/<UserController>
+        // POST api/<Users>
         [HttpPost]
         public IActionResult Post([FromBody] UserDTO user)
         {

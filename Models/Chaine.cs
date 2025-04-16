@@ -6,9 +6,13 @@
         public string Nom { get; set; }
         public string Categorie { get; set; }
 
+        public Chaine(string nom, string categorie)
+        {
+            Nom = nom;
+            Categorie = categorie;
+        }
         public Chaine(int numero, string nom, string categorie)
         {
-            Numero = numero;
             Nom = nom;
             Categorie = categorie;
         }

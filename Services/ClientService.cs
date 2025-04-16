@@ -36,18 +36,19 @@ namespace CabloBackEnd.Services
 
         }
 
-        public bool RemoveClient(string id) 
+        public Client? RemoveClient(string id) 
         {
             var ind = FindClient(id);
             if (ind == -1)
             {
-                return false;
+                return null;
             }
             else
             {
+                Client c = DataSource.Clients[ind];
                 DataSource.Clients.RemoveAt(ind);
                 //DataSource.Clients.ForEach(c => Console.WriteLine(c.Id));
-                return true;
+                return c;
             }
         }
 
@@ -92,6 +93,54 @@ namespace CabloBackEnd.Services
                 return 1;  
             }
         }
+        public int UpdateClientPassword(string id, UserDTO userDTO)
+        {
+            int i = FindClient(id);
+            if (i == -1) //client not found
+            {
+                return 0;
+            }
+            else
+            {
+                DataSource.Clients[i].Password = userDTO.Password;
+                return 1;
+            }
+        }
+
+
+        public int UpdateClientInfo(string id, ClientInfoDTO clientInfoDTO)
+        {
+            int i = FindClient(clientInfoDTO.Id);
+            if (i == -1)
+            {
+                return 0;
+            }
+            else
+            {
+                DataSource.Clients[i].LastName = clientInfoDTO.LastName;
+                DataSource.Clients[i].FirstName = clientInfoDTO.FirstName;
+                DataSource.Clients[i].DateOfBirth = clientInfoDTO.DateOfBirth;
+                DataSource.Clients[i].Phone = clientInfoDTO.PhoneNumber;
+                DataSource.Clients[i].Email = clientInfoDTO.Email;
+                return 1;
+            }
+        }
+
+
+        public int UpdateClientAdress(string id, ClientAdressDTO clientAdressDTO)
+        {
+            int i = FindClient(clientAdressDTO.Id);
+            if (i == -1)
+            {
+                return 0;
+            }
+            else
+            {
+                DataSource.Clients[i].Adress = new Adress(clientAdressDTO.Street, clientAdressDTO.City, clientAdressDTO.ZipCode, clientAdressDTO.Country);
+                return 1;
+            }
+        }
+
 
         public int DeleteDecoderClient(ClientDecodeurDTO clientDecodeurDTO)
         {
