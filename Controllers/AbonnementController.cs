@@ -13,7 +13,7 @@ namespace CabloBackEnd.Controllers
         private AbonnementService abonnementService = new AbonnementService();
 
         // GET api/abonnements
-        [HttpGet("abonnements")]
+        [HttpGet]
         public ActionResult<IEnumerable<Abonnement>> GetAbonnements()
         {
             var abonnements = abonnementService.GetAbonnements();
@@ -34,8 +34,8 @@ namespace CabloBackEnd.Controllers
 
         }
 
-        // PUT api/abonnements/{type}/addChaine
-        [HttpPut("abonnements/{type}/addChaine")]
+        // PUT api/abonnement/{type}/addChaine
+        [HttpPut("{type}/addChaine")]
         public IActionResult AddChaineToAbonnement(string type, [FromBody] ChaineDto chaineDTO)
         {
             var result = abonnementService.AddChaineToAbonnement(type, chaineDTO.Numero);
@@ -46,8 +46,8 @@ namespace CabloBackEnd.Controllers
             return Ok(result);
         }
 
-        // PUT api/abonnements/{type}/removeChaine
-        [HttpPut("abonnements/{type}/removeChaine")]
+        // PUT api/abonnement/{type}/removeChaine
+        [HttpPut("{type}/removeChaine")]
         public IActionResult RemoveChaineFromAbonnement(string type, [FromBody] ChaineDto chaineDTO)
         {
             var result = abonnementService.RemoveChaineFromAbonnement(type, chaineDTO.Numero);
