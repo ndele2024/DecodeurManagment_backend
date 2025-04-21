@@ -3,36 +3,33 @@ using CabloBackEnd.Models;
 
 namespace CabloBackEnd.Services
 {
-    public class AbonnementService
+    public class AbonnementService : IAbonnementService
     {
-
+        private static List<Abonnement> abonnements = DataSource.Abonnements;
         public IEnumerable<Abonnement> GetAbonnements() { 
-            return DataSource.Abonnements;
+            return abonnements;
         }
 
         public Abonnement? GetAbonnement(String type) {
-            return DataSource.Abonnements.Find(a => a.Type == type);
+            return abonnements.Find(a => a.Type == type);
         }
 
-        public Abonnement? AddChaineToAbonnement(string type, int chaineNumero)
+        public Abonnement? AddChaineToAbonnement(string type, Chaine chaine)
         {
-            var abonnement = DataSource.Abonnements.FirstOrDefault(a => a.Type == type);
-            if (abonnement == null)
+            var i = FindAbonnement(type);
+            if (i == -1)
             {
                 return null;
             }
-
-            var chaine = DataSource.Chaines.FirstOrDefault(c => c.Numero == chaineNumero);
-            if (chaine == null)
-            {
-                return null;
-            }
+            Abonnement abonnement = abonnements[i];
 
             // Vérifier si la chaîne est déjà dans l'abonnement
-            if (!abonnement.Chaines.Any(c => c.Numero == chaineNumero))
+            if (!abonnement.Chaines.Any(c => c.Numero == chaine.Numero))
             {
                 abonnement.AddChaine(chaine);
             }
+            //save into list
+            abonnements[i] = abonnement;
 
             return abonnement;
         }
@@ -41,20 +38,46 @@ namespace CabloBackEnd.Services
 
         public Abonnement? RemoveChaineFromAbonnement(string type, int chaineNumero)
         {
-            var abonnement = DataSource.Abonnements.FirstOrDefault(a => a.Type == type);
-            if (abonnement == null)
+            var i = FindAbonnement(type);
+            if (i == -1)
             {
                 return null;
             }
 
-            var chaine = abonnement.Chaines.FirstOrDefault(c => c.Numero == chaineNumero);
-            if (chaine == null)
+            Abonnement abonnement = abonnements[i];
+
+            if(abonnement.DeleteChaine(chaineNumero))
             {
-                return null;
+                abonnements[i] = abonnement;
             }
 
-            abonnement.DeleteChaine(chaine);
             return abonnement;
+        }
+
+
+        public void RemoveChaineFromAbonnements(int chaineNumero)
+        {
+            List<Abonnement> _abonnements = new List<Abonnement>();
+            abonnements.ForEach(a =>
+            {
+                a.DeleteChaine(chaineNumero);
+                _abonnements.Add(a);
+            });
+            abonnements = _abonnements;
+        }
+
+        private int FindAbonnement(string type)
+        {
+            int i = -1;
+            for (int j = 0; j < abonnements.Count; j++)
+            {
+                if (abonnements[j].Type == type)
+                {
+                    i = j;
+                    break;
+                }
+            }
+            return i;
         }
 
     }

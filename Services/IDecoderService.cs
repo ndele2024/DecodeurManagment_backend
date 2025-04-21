@@ -7,6 +7,9 @@ namespace CabloBackEnd.Services
         public IEnumerable<Decoder> Decoders { get; }
         public bool AddDecoder(Decoder decoder);
         public bool DeleteDecoder(string number);
-        Decoder FindFreeDeoder();
+        public bool AddChaine(string serialNumber, Chaine chaine);
+        public bool AddChaines(string serialNumber, List<Chaine> chaines);
+        public bool DeleteChaine(string serialNumber, Chaine chaine);
+        Decoder? FindFreeDeoder();
     }
 }

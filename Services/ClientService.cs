@@ -7,7 +7,7 @@ namespace CabloBackEnd.Services
 {
     public class ClientService : IClientService
     {
-        //private static List<Client> clients = DataSource.Clients;
+        private static List<Client> _clients = DataSource.Clients;
 
         /* public ClientService() {
              clients =  DataSource.GetClients();
@@ -16,13 +16,13 @@ namespace CabloBackEnd.Services
         //retourne la liste des clients
         public IEnumerable<Client> GetClients() 
         { 
-            return DataSource.Clients; 
+            return _clients; 
         }
 
         //retourne un client : id passé en paramètre
         public Client? GetClient(string id)
         {
-            return DataSource.Clients.FirstOrDefault(c => c.Id == id);
+            return _clients.FirstOrDefault(c => c.Id == id);
         }
 
         //ajoute un client
@@ -30,7 +30,7 @@ namespace CabloBackEnd.Services
         {
             Client clientToAdd = client;
             clientToAdd.Id = GenerateUserId();
-            DataSource.Clients.Add(clientToAdd);
+            _clients.Add(clientToAdd);
             DataSource.Users.Add(clientToAdd);
             return clientToAdd;
 
@@ -45,8 +45,8 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                Client c = DataSource.Clients[ind];
-                DataSource.Clients.RemoveAt(ind);
+                Client c = _clients[ind];
+                _clients.RemoveAt(ind);
                 //DataSource.Clients.ForEach(c => Console.WriteLine(c.Id));
                 return c;
             }
@@ -62,7 +62,7 @@ namespace CabloBackEnd.Services
             else
             {
                 //update client
-                DataSource.Clients[i] = newClient;
+                _clients[i] = newClient;
                 return true;
             }
         }
@@ -75,7 +75,7 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                DataSource.Clients[i].Abonnement = new Abonnement(clientAbonnementDTO.Type);
+                _clients[i].Abonnement = new Abonnement(clientAbonnementDTO.Type);
                 return 1;
             }
         }
@@ -89,7 +89,7 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                DataSource.Clients[i].AddDecoder(clientDecodeurDTO.ToDecoder());
+                _clients[i].AddDecoder(clientDecodeurDTO.ToDecoder());
                 return 1;  
             }
         }
@@ -102,7 +102,7 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                DataSource.Clients[i].Password = userDTO.Password;
+                _clients[i].Password = userDTO.Password;
                 return 1;
             }
         }
@@ -117,11 +117,11 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                DataSource.Clients[i].LastName = clientInfoDTO.LastName;
-                DataSource.Clients[i].FirstName = clientInfoDTO.FirstName;
-                DataSource.Clients[i].DateOfBirth = clientInfoDTO.DateOfBirth;
-                DataSource.Clients[i].Phone = clientInfoDTO.Phone;
-                DataSource.Clients[i].Email = clientInfoDTO.Email;
+                _clients[i].LastName = clientInfoDTO.LastName;
+                _clients[i].FirstName = clientInfoDTO.FirstName;
+                _clients[i].DateOfBirth = clientInfoDTO.DateOfBirth;
+                _clients[i].Phone = clientInfoDTO.Phone;
+                _clients[i].Email = clientInfoDTO.Email;
                 return 1;
             }
         }
@@ -136,7 +136,7 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                DataSource.Clients[i].Adress = new Adress(clientAdressDTO.Street, clientAdressDTO.City, clientAdressDTO.ZipCode, clientAdressDTO.Country);
+                _clients[i].Adress = new Adress(clientAdressDTO.Street, clientAdressDTO.City, clientAdressDTO.ZipCode, clientAdressDTO.Country);
                 return 1;
             }
         }
@@ -151,7 +151,7 @@ namespace CabloBackEnd.Services
             }
             else
             {
-               if(DataSource.Clients[i].DeleteDecoder(clientDecodeurDTO.SerialNumber))
+               if(_clients[i].DeleteDecoder(clientDecodeurDTO.SerialNumber))
                 {
                     return 2;
                 }
@@ -169,9 +169,10 @@ namespace CabloBackEnd.Services
             int i = -1;
             for(int j=0; j < DataSource.Clients.Count; j++)
             {
-                if (DataSource.Clients[j].Id == id)
+                if (_clients[j].Id == id)
                 {
                     i = j;
+                    break;
                 }
             }
             return i;
@@ -179,7 +180,7 @@ namespace CabloBackEnd.Services
 
         private string GenerateUserId()
         {
-            int indiceUser = DataSource.Users.Count + 1;
+            int indiceUser = _clients.Count + 1;
             string userId=$"user{indiceUser}";
             while (isUserIdExist(userId))
             {
@@ -192,7 +193,7 @@ namespace CabloBackEnd.Services
         private bool isUserIdExist(string id)
         {
             bool isExist = false;
-            DataSource.Users.ForEach(u =>
+            _clients.ForEach(u =>
             {
                 if (u.Id == id)
                 {

@@ -19,10 +19,29 @@
             _chaines.Add(chaine);
         }
 
-        public void DeleteChaine(Chaine chaine)
+        public bool DeleteChaine(int numeroChaine)
         {
-            _chaines.Remove(chaine);
+            int indice = FindChaine(numeroChaine);
+            if (indice == -1)
+            {
+                return false;
+            }
+            _chaines.RemoveAt(indice);
+            return true;
         }
 
+        private int FindChaine(int numero)
+        {
+            int indice = -1;
+            for (int i = 0; i < _chaines.Count; i++)
+            {
+                if (_chaines[i].Numero ==  numero)
+                {
+                    indice = i;
+                    break;
+                }
+            }
+            return indice;
+        }
     }
 }

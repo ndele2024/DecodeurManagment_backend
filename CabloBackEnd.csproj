@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Compile Remove="Models\TypeAbonnement.cs" />
-    <Compile Remove="Services\IAbonnementService.cs" />
   </ItemGroup>
 
   <ItemGroup>

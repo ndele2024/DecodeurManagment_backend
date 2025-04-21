@@ -8,7 +8,7 @@ namespace CabloBackEnd.data
         public static List<Client> Clients { get; set; } = GetClients();
         public static List<User> Users { get; set; } = new List<User>
             {
-               new Admin("user1", "admin1", "Maxi","0000", Role.Admin),
+               new Admin("user1", "admin1", "admin","admin", Role.Admin),
               Clients[0], Clients[1], Clients[2], Clients[3]
             };
         public static List<Abonnement> Abonnements { get; set; } = GetAbonnements();

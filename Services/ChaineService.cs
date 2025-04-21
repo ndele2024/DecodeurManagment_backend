@@ -5,11 +5,13 @@ namespace CabloBackEnd.Services
 {
     public class ChaineService : IChaineService
     {
+        private static List<Chaine> chaines = DataSource.Chaines;
+        const int MAX_CHAINE = 100;
         public Chaine AddChaine(Chaine chaine)
         {
             Chaine chaineToAdd = chaine;
             chaineToAdd.Numero = GenerateNumeroChaine();
-            DataSource.Chaines.Add(chaineToAdd);
+            chaines.Add(chaineToAdd);
             return chaineToAdd;
         }
 
@@ -22,36 +24,40 @@ namespace CabloBackEnd.Services
             }
             else
             {
-                DataSource.Chaines.RemoveAt(ind);
+                chaines.RemoveAt(ind);
+
                 return true;
             }
         }
 
         public Chaine? GetChaine(int numero)
         {
-            return DataSource.Chaines.FirstOrDefault(c => c.Numero == numero);
+            return chaines.FirstOrDefault(c => c.Numero == numero);
         }
 
         public IEnumerable<Chaine> GetChaines()
         {
-            return DataSource.Chaines;
+            List<Chaine> _chaines = chaines;
+            _chaines.Sort((c1, c2) => c1.Numero.CompareTo(c2.Numero));
+            return _chaines;
         }
 
         private int GenerateNumeroChaine()
         {
-            int numero = DataSource.Chaines.Count + 1;
-            while (isNumeroExist(numero))
+            Random rnd = new Random();
+            int numero = 0;
+            do
             {
-                numero++;
+                numero = rnd.Next(1, MAX_CHAINE+1); // Génère un nombre entre 1 et 100 inclus
             }
-
+            while (isNumeroExist(numero)) ;
             return numero;
         }
 
         private bool isNumeroExist(int num)
         {
             bool isExist = false;
-            DataSource.Chaines.ForEach(c =>
+            chaines.ForEach(c =>
             {
                 if (c.Numero == num)
                 {
@@ -64,9 +70,9 @@ namespace CabloBackEnd.Services
         private int FindChaine(int numero)
         {
             int i = -1;
-            for (int j = 0; j < DataSource.Chaines.Count; j++)
+            for (int j = 0; j < chaines.Count; j++)
             {
-                if (DataSource.Chaines[j].Numero == numero)
+                if (chaines[j].Numero == numero)
                 {
                     i = j;
                 }

@@ -10,7 +10,14 @@ namespace CabloBackEnd.Controllers
     [ApiController]
     public class AbonnementController : ControllerBase
     {
-        private AbonnementService abonnementService = new AbonnementService();
+        private IAbonnementService abonnementService;
+
+        public AbonnementController(IAbonnementService abonnementService)
+        {
+            this.abonnementService = abonnementService;
+        }
+
+    
 
         // GET api/abonnements
         [HttpGet]
@@ -36,9 +43,9 @@ namespace CabloBackEnd.Controllers
 
         // PUT api/abonnement/{type}/addChaine
         [HttpPut("{type}/addChaine")]
-        public IActionResult AddChaineToAbonnement(string type, [FromBody] ChaineDto chaineDTO)
+        public IActionResult AddChaineToAbonnement(string type, [FromBody] Chaine chaine)
         {
-            var result = abonnementService.AddChaineToAbonnement(type, chaineDTO.Numero);
+            var result = abonnementService.AddChaineToAbonnement(type, chaine);
             if (result == null)
             {
                 return NotFound(new { message = "Abonnement ou chaîne non trouvé" });
@@ -56,6 +63,14 @@ namespace CabloBackEnd.Controllers
                 return NotFound(new { message = "Abonnement ou chaîne non trouvé" });
             }
             return Ok(result);
+        }
+
+        [HttpPut("removeChaine")]
+        public IActionResult RemoveChaineFromAllAbonnement([FromBody] ChaineDto chaineDTO)
+        {
+            abonnementService.RemoveChaineFromAbonnements(chaineDTO.Numero);
+            
+            return Ok();
         }
 
     }

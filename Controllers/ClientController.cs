@@ -30,6 +30,37 @@ namespace CabloBackEnd.Controllers
             return clientService.GetClients();
         }
 
+        // GET api/<ClientController>/5/decoder
+        [HttpGet("{id}/decoder")]
+        public ActionResult<IEnumerable<Decoder>> GetDecoder(string id)
+        {
+            Client? client = clientService.GetClient(id);
+            if (client == null)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok(client.Decoders);
+            }
+        }
+
+        // GET api/<ClientController>/5/decoder
+        [HttpGet("{id}/abonnement")]
+        public ActionResult<IEnumerable<Decoder>> GetAbonnement(string id)
+        {
+            Client? client = clientService.GetClient(id);
+            if (client == null)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok(client.Abonnement);
+            }
+        }
+
+
         // GET api/<ClientController>/5
         [HttpGet("{id}")]
         public ActionResult<Client> Get(string id)

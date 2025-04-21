@@ -44,6 +44,36 @@ namespace CabloBackEnd.Controllers
             return BadRequest();
         }
 
+        [HttpPut("{id}/add-chaine")]
+        public IActionResult AddChaine(string id, [FromBody] Chaine chaine)
+        {
+            if (decoderService.AddChaine(id, chaine))
+            {
+                return Ok();
+            }
+            return NotFound();
+        }
+
+        [HttpPut("{id}/add-chaines")]
+        public IActionResult AddChaines(string id, [FromBody] List<Chaine> chaines)
+        {
+            if (decoderService.AddChaines(id, chaines))
+            {
+                return Ok();
+            }
+            return NotFound();
+        }
+
+        [HttpPut("{id}/delete-chaine")]
+        public IActionResult DeleteChaine(string id, [FromBody] Chaine chaine)
+        {
+            if (decoderService.DeleteChaine(id, chaine))
+            {
+                return Ok();
+            }
+            return NotFound();
+        }
+
         // DELETE api/<DecoderController>/5
         [HttpDelete("{id}")]
         public IActionResult Delete(string id)

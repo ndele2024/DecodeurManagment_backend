@@ -1,5 +1,6 @@
 ﻿using CabloBackEnd.data;
 using CabloBackEnd.Models;
+using System.Threading.Channels;
 
 namespace CabloBackEnd.Services
 {
@@ -9,6 +10,38 @@ namespace CabloBackEnd.Services
         private readonly int maxDecoderLength = 12;
 
         public IEnumerable<Decoder> Decoders { get { return _decoders; } }
+
+        public bool AddChaine(string serialNumber, Chaine chaine)
+        {
+            int indice = FindDecoder(serialNumber);
+            if (indice == -1)
+            {
+                return false;
+            }
+            Decoder dec = _decoders[indice];
+            dec.AddChaine(chaine);
+
+            //save
+            _decoders[indice] = dec;
+            return true;
+        }
+
+        public bool AddChaines(string serialNumber, List<Chaine> chaines)
+        {
+            int indice = FindDecoder(serialNumber);
+            if (indice == -1)
+            {
+                return false;
+            }
+            Decoder dec = _decoders[indice];
+
+            chaines.ForEach(chaine => dec.AddChaine(chaine));
+
+            //save
+            _decoders[indice] = dec;
+            return true;
+        }
+
         public bool AddDecoder(Decoder decoder)
         {
             if (!IsAvailable(decoder.SerialNumber))
@@ -20,6 +53,21 @@ namespace CabloBackEnd.Services
             _decoders.Add(decoder);
 
             return (_decoders.Count == oldLenght + 1);
+        }
+
+        public bool DeleteChaine(string serialNumber, Chaine chaine)
+        {
+            int indice = FindDecoder(serialNumber);
+            if (indice == -1)
+            {
+                return false;
+            }
+            Decoder dec = _decoders[indice];
+            dec.DeleteChaine(chaine.Numero);
+
+            //save
+            _decoders[indice] = dec;
+            return true;
         }
 
         public bool DeleteDecoder(string number) 
