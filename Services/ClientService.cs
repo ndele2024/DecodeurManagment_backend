@@ -25,6 +25,16 @@ namespace CabloBackEnd.Services
             return _clients.FirstOrDefault(c => c.Id == id);
         }
 
+        public IEnumerable<Decoder>? GetDecoderClient(string id)
+        {
+            Client? client = GetClient(id);
+            if (client == null)
+            {
+                return null;
+            }
+            return client.Decoders;
+        }
+
         //ajoute un client
         public Client AddClient(Client client) 
         {
@@ -141,7 +151,16 @@ namespace CabloBackEnd.Services
             }
         }
 
+        public bool updateDecoderClient(string id, Decoder decoder)
+        {
+            int i = FindClient(id);
+            if (i == -1)
+            {
+                return false;
+            }
+            return _clients[i].UpdateDecoder(decoder);
 
+        }
         public int DeleteDecoderClient(ClientDecodeurDTO clientDecodeurDTO)
         {
             int i = FindClient(clientDecodeurDTO.Id);

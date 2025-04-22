@@ -34,14 +34,14 @@ namespace CabloBackEnd.Controllers
         [HttpGet("{id}/decoder")]
         public ActionResult<IEnumerable<Decoder>> GetDecoder(string id)
         {
-            Client? client = clientService.GetClient(id);
-            if (client == null)
+            IEnumerable<Decoder>? decoders = clientService.GetDecoderClient(id);
+            if (decoders == null)
             {
                 return NotFound();
             }
             else
             {
-                return Ok(client.Decoders);
+                return Ok(decoders);
             }
         }
 
@@ -162,6 +162,19 @@ namespace CabloBackEnd.Controllers
             }
         }
 
+        [HttpPut("updateDecoder/{id}")]
+        public IActionResult UpdateDecoder(string id, [FromBody] DecodeurDto decoderDto)
+        {
+            
+            if (!clientService.updateDecoderClient(id, decoderDto.ToDecoder()))
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok();
+            }
+        }
 
         // PUT api/<ClientController>/5
         [HttpPut("updateAbonnement/{id}")]

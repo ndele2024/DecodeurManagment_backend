@@ -1,4 +1,6 @@
-﻿namespace CabloBackEnd.Models
+﻿using CabloBackEnd.DTO;
+
+namespace CabloBackEnd.Models
 {
     public class Client : User
     {
@@ -57,6 +59,17 @@
                 return false;
             }
             _decoders.RemoveAt(indice);
+            return true;
+        }
+
+        public bool UpdateDecoder(Decoder dec)
+        {
+            int indice = FindDecoder(dec.SerialNumber);
+            if (indice == -1)
+            {
+                return false;
+            }
+            _decoders[indice] = dec;
             return true;
         }
 

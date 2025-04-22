@@ -11,27 +11,27 @@ namespace CabloBackEnd.Services
 
         public IEnumerable<Decoder> Decoders { get { return _decoders; } }
 
-        public bool AddChaine(string serialNumber, Chaine chaine)
+        public Decoder? AddChaine(string serialNumber, Chaine chaine)
         {
             int indice = FindDecoder(serialNumber);
             if (indice == -1)
             {
-                return false;
+                return null;
             }
             Decoder dec = _decoders[indice];
             dec.AddChaine(chaine);
 
             //save
             _decoders[indice] = dec;
-            return true;
+            return dec;
         }
 
-        public bool AddChaines(string serialNumber, List<Chaine> chaines)
+        public Decoder? AddChaines(string serialNumber, List<Chaine> chaines)
         {
             int indice = FindDecoder(serialNumber);
             if (indice == -1)
             {
-                return false;
+                return null;
             }
             Decoder dec = _decoders[indice];
 
@@ -39,7 +39,7 @@ namespace CabloBackEnd.Services
 
             //save
             _decoders[indice] = dec;
-            return true;
+            return dec;
         }
 
         public bool AddDecoder(Decoder decoder)
@@ -55,19 +55,19 @@ namespace CabloBackEnd.Services
             return (_decoders.Count == oldLenght + 1);
         }
 
-        public bool DeleteChaine(string serialNumber, Chaine chaine)
+        public Decoder? DeleteChaine(string serialNumber, Chaine chaine)
         {
             int indice = FindDecoder(serialNumber);
             if (indice == -1)
             {
-                return false;
+                return null;
             }
             Decoder dec = _decoders[indice];
             dec.DeleteChaine(chaine.Numero);
 
             //save
             _decoders[indice] = dec;
-            return true;
+            return dec;
         }
 
         public bool DeleteDecoder(string number) 

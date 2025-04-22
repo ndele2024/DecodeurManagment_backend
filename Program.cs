@@ -28,6 +28,7 @@ builder.Services.AddHttpClient<ClientController>();
 builder.Services.AddHttpClient<ChaineController>();
 builder.Services.AddHttpClient<OperationController>();
 builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IDecoderService, DecoderService>();
 builder.Services.AddScoped<IAuthentification, Authentification>();
 builder.Services.AddScoped<IChaineService, ChaineService>();
 builder.Services.AddScoped<IAbonnementService, AbonnementService>();

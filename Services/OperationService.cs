@@ -12,7 +12,7 @@ namespace CabloBackEnd.Services
     public class OperationService
     {
         private HttpClient httpClient = new HttpClient();
-    public async Task<HttpResponseMessage> ExecuteOperation(OperationDTO operation)
+        public async Task<HttpResponseMessage> ExecuteOperation(OperationDTO operation)
         {
             var response = await httpClient.PostAsJsonAsync(
                "https://wflageol-uqtr.net/decoder",

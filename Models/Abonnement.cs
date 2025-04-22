@@ -12,7 +12,10 @@
             _chaines = new List<Chaine>();
         }
 
-        public IEnumerable<Chaine> Chaines { get { return _chaines; } }
+        public List<Chaine> Chaines { 
+            get { return _chaines; }
+            set { _chaines = value; }
+        }
 
         public void AddChaine(Chaine chaine)
         {

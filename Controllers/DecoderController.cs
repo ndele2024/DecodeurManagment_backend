@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using CabloBackEnd.Models;
 using CabloBackEnd.DTO;
+using System.Threading.Channels;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -11,7 +12,14 @@ namespace CabloBackEnd.Controllers
     [ApiController]
     public class DecoderController : ControllerBase
     {
-        private IDecoderService decoderService = new DecoderService();
+        private IDecoderService decoderService;
+
+        public DecoderController(IDecoderService decoderService)
+        {
+            this.decoderService = decoderService;
+        }
+
+
         // GET: api/<DecoderController>
         [HttpGet]
         public IEnumerable<Decoder> Get()
@@ -21,7 +29,7 @@ namespace CabloBackEnd.Controllers
 
         // GET api/<DecoderController>/5
         [HttpGet("free")]
-        public IActionResult GetFreeDecocer()
+        public IActionResult GetFreeDecoder()
         {
             //trouver un decodeur pas encore attribuer
             Decoder decoder = decoderService.FindFreeDeoder();
@@ -45,31 +53,34 @@ namespace CabloBackEnd.Controllers
         }
 
         [HttpPut("{id}/add-chaine")]
-        public IActionResult AddChaine(string id, [FromBody] Chaine chaine)
+        public ActionResult<Decoder> AddChaine(string id, [FromBody] Chaine chaine)
         {
-            if (decoderService.AddChaine(id, chaine))
+            Decoder? dec = decoderService.AddChaine(id, chaine);
+            if (dec != null)
             {
-                return Ok();
+                return Ok(dec);
             }
             return NotFound();
         }
 
         [HttpPut("{id}/add-chaines")]
-        public IActionResult AddChaines(string id, [FromBody] List<Chaine> chaines)
+        public ActionResult<Decoder> AddChaines(string id, [FromBody] List<Chaine> chaines)
         {
-            if (decoderService.AddChaines(id, chaines))
+            Decoder? dec = decoderService.AddChaines(id, chaines);
+            if (dec != null)
             {
-                return Ok();
+                return Ok(dec);
             }
             return NotFound();
         }
 
         [HttpPut("{id}/delete-chaine")]
-        public IActionResult DeleteChaine(string id, [FromBody] Chaine chaine)
+        public ActionResult<Decoder> DeleteChaine(string id, [FromBody] Chaine chaine)
         {
-            if (decoderService.DeleteChaine(id, chaine))
+            Decoder? dec = decoderService.DeleteChaine(id, chaine);
+            if (dec != null)
             {
-                return Ok();
+                return Ok(dec);
             }
             return NotFound();
         }
