@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace CabloBackEnd.Services
 {
-    public class OperationService
+    public class OperationService : IOperationService
     {
         private HttpClient httpClient = new HttpClient();
         public async Task<HttpResponseMessage> ExecuteOperation(OperationDTO operation)

@@ -12,23 +12,25 @@ namespace CabloBackEnd.Controllers
     [ApiController]
     public class OperationController : ControllerBase
     {
-        private readonly HttpClient _httpClient;
-        private OperationService operationService = new OperationService();
+        //private readonly HttpClient _httpClient;
+        private IOperationService operationService;
 
-        public OperationController(HttpClient httpClient)
+        public OperationController(IOperationService operationService)
         {
-            _httpClient = httpClient;
+            this.operationService = operationService;
         }
 
         // POST api/<OperationController>
         [HttpPost("basic")]
         public async Task<IActionResult> BasicOperation([FromBody] OperationDTO operation)
         {
-            //envoie de la requete post à l'AP des decodeurs pour les operations info, shutdown et reinit
-            var response = await _httpClient.PostAsJsonAsync(
-                "https://wflageol-uqtr.net/decoder",
-                operation
-             ); 
+            ////envoie de la requete post à l'AP des decodeurs pour les operations info, shutdown et reinit
+            //var response = await _httpClient.PostAsJsonAsync(
+            //    "https://wflageol-uqtr.net/decoder",
+            //    operation
+            // ); 
+            var response = await operationService.ExecuteOperation(operation);
+
             if (response.IsSuccessStatusCode)
             {
                 var stringData = response.Content.ReadAsStringAsync().Result;
@@ -47,10 +49,11 @@ namespace CabloBackEnd.Controllers
         public async Task<IActionResult> RestartOperation([FromBody] OperationDTO operation)
         {
             //envoie de la requete post à l'API des decodeurs pour l'operations restart
-            var response = await _httpClient.PostAsJsonAsync(
-                "https://wflageol-uqtr.net/decoder",
-                operation
-             );
+            //var response = await _httpClient.PostAsJsonAsync(
+            //    "https://wflageol-uqtr.net/decoder",
+            //    operation
+            // );
+            var response = await operationService.ExecuteOperation(operation);
 
             if (!response.IsSuccessStatusCode) 
             {
